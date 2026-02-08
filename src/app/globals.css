@@ -1,26 +1,37 @@
+@import url('https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,300..900;1,300..900&display=swap');
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+    --background: #ffffff;
+    --foreground: #171717;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+    /*--font-sans: "Rubik";*/
+    --font-sans: "Rubik", sans-serif;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+    --color-soft-blue: hsl(231, 69%, 60%);
+    --color-soft-red: hsl(0, 94%, 66%);
+    --color-grayish-blue: hsl(229, 8%, 60%);
+    --color-very-dark-blue: hsl(229, 31%, 21%);
+
+    --breakpoint-sm: 480px;
+    --breakpoint-md: 768px;
+    --breakpoint-lg: 1020px;
+    --breakpoint-xl: 1440px;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans), sans-serif;
+}
+
+
+@utility bg-hero-shape {
+    @apply absolute w-500 h-75 left-[30%] top-52 rounded-l-full bg-soft-blue z-0;
+}
+
+@utility bg-tabs-shape {
+    @apply absolute w-500 h-75 right-[60%] top-60 rounded-r-full bg-soft-blue z-0;
 }
